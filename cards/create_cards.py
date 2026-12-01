@@ -17,7 +17,7 @@ def create_deck():
 def get_cards(deck):
     return deck.pop(0)
         
-def dealer(deck_player,deck_computer):
+def dealer(deck,deck_player,deck_computer):
     for i in range(5):
         deck_player.append(get_cards(deck))
         deck_computer.append(get_cards(deck))

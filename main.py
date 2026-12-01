@@ -1,6 +1,7 @@
+from game.round import play_round
 
 def main():
-    pass
+    play_round()
 
 if __name__ == "__main__":
     main()
