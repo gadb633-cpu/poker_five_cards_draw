@@ -29,6 +29,6 @@ def change_cards(deck,indexes,hand):
                 
 def remove_cards(indexes,cards):
     indexes = sorted(indexes,reverse=True)
-    indexes = [i - 1 for i in indexes]
-    for i in indexes:
+    list_indexes = [i - 1 for i in indexes]
+    for i in list_indexes:
         cards.pop(i)
