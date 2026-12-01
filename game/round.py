@@ -1,7 +1,7 @@
 from cards.create_cards import create_deck,dealer,change_cards
 from display.shaw_results import shaw_cards
 from helper.inputs import get_nums_to_change
-from game.checking import remove_indexes_computer
+from game.checking import remove_indexes_computer,check_winner
 
 def play_round(deck,cards,deck_player,deck_computer):
     create_deck(deck)
@@ -13,3 +13,4 @@ def play_round(deck,cards,deck_player,deck_computer):
     remove_indexes_computer(deck,deck_computer)
     shaw_cards("your",deck_player,cards)
     shaw_cards("computer",deck_computer,cards)
+    print(check_winner(deck_player,deck_computer))
