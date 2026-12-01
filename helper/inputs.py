@@ -1,11 +1,10 @@
-from validations import val_not_double,val_range
+from helper.validations import val_not_double,val_range
 
 def get_nums_to_change(msg):
     while True:
         try:
             nums = input(f"{msg}: ").strip().split()
             int_nums = [int(num) for num in nums]
-            print(int_nums)
             if not val_not_double(int_nums):
                 raise ValueError
             if not val_range(int_nums):

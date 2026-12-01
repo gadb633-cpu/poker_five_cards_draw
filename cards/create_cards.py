@@ -22,17 +22,13 @@ def dealer(deck,deck_player,deck_computer):
         deck_computer.append(get_cards(deck))
     return True
 
-def change_cards(deck,indexes,deck_player=None,deck_computer=None):
-    if deck_player != None:
-        if remove_cards(indexes,deck_player):
-            for i in range(len(indexes)):
-                deck_player.append(get_cards(deck))
-    if deck_computer != None:
-        if remove_cards(indexes,deck_computer):
-            for i in range(len(indexes)):
-                deck_computer.append(get_cards(deck))
+def change_cards(deck,indexes,hand):
+    remove_cards(indexes,hand)
+    for i in range(len(indexes)):
+        hand.append(get_cards(deck))
                 
 def remove_cards(indexes,cards):
+    indexes = sorted(indexes,reverse=True)
+    indexes = [i - 1 for i in indexes]
     for i in indexes:
         cards.pop(i)
-    return True
