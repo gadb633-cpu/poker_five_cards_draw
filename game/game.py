@@ -5,5 +5,3 @@ def play_game(deck,cards,deck_player,deck_computer):
     while counter != 10:
         play_round(deck,cards,deck_player,deck_computer)
         counter +=1
-            
-            
