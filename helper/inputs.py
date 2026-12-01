@@ -13,6 +13,3 @@ def get_nums_to_change(msg):
             return int_nums
         except ValueError:
             print("Invalid choice. Enter up to 3 different positions from 1 to 5.")
-            
-if __name__ == "__main__":
-    print(get_nums_to_change("Replace up to 3 cards (Enter to keep all) >"))
