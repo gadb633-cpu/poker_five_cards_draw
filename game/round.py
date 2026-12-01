@@ -1,0 +1,15 @@
+from cards.create_cards import create_deck,dealer,change_cards
+from display.shaw_results import shaw_cards
+from helper.inputs import get_nums_to_change
+from game.checking import remove_indexes_computer
+
+def play_round(deck,cards,deck_player,deck_computer):
+    create_deck(deck)
+    dealer(deck,deck_player,deck_computer)
+    shaw_cards("your",deck_player,cards)
+    list_indexes_to_change = get_nums_to_change("Replace up to 3 cards (Enter to keep all) >")
+    change_cards(deck,list_indexes_to_change,deck_player)
+    shaw_cards("computer",deck_computer,cards)
+    remove_indexes_computer(deck,deck_computer)
+    shaw_cards("your",deck_player,cards)
+    shaw_cards("computer",deck_computer,cards)
