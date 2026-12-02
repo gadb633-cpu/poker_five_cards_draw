@@ -70,9 +70,9 @@ def check_level(nums,kind,deck):
                         per = check_per(nums,2)
                         if not per:
                             result = sorted(deck,reverse=True)
-                            return result
+                            return {"level":1,"value":result}
                         else:
-                            return per
+                            return {"level":2,"value":([per[0],per[0]],[num for num in nums if num not in per])}
                     else:
                         return two_per
                 else:
@@ -85,10 +85,10 @@ def check_level(nums,kind,deck):
         return quads                    
 
 def check_quads(nums):
-    num = check_per(nums,4)
-    if num == False:
+    quads = check_per(nums,4)
+    if quads == False:
         return False
-    return {"level":7,"value":[num[0],num[0],num[0],num[0]]}
+    return {"level":7,"value":([quads[0],quads[0],quads[0],quads[0]],[num for num in nums if num not in quads])}
 
 def check_full_house(nums):
     one_per = check_per(nums,2)
@@ -103,10 +103,11 @@ def check_trips(nums):
     trips = check_per(nums,3)
     if trips == False:
         return False
-    return {"level":4,"value":[trips[0],trips[0],trips[0]]}
+    return {"level":4,"value":([trips[0],trips[0],trips[0]],[num for num in nums if num not in trips])}
 
 def check_two_per(nums):
     two_per = check_per(nums,2)
     if  two_per == False or len(two_per) < 2:
         return False
-    return {"level":3,"value":sorted([(two_per[0],two_per[0]),(two_per[1],two_per[1])],reverse=True)}
+    result = sorted([(two_per[0],two_per[0]),(two_per[1],two_per[1])],reverse=True)
+    return {"level":3,"value":(result,[num for num in nums if num not in two_per])}
