@@ -23,18 +23,19 @@ def remove_indexes_computer(deck,deck_computer):
         kind.append(card[1])
         nums.append(card[0])
     if check_flush(kind):
-       return True
+       return False
     num_double = check_per(nums,2)
     if not num_double:
         nums = sorted(nums)
         change_cards(deck,[1,2,3],deck_computer)
+        return [1,1,1]
     else:
         indexes = []
         for i in range(len(deck_computer)):
             if deck_computer[i][0] not in num_double:
                 indexes.append(i)
         change_cards(deck,indexes,deck_computer)
-    return True           
+        return indexes
             
 def check_flush(kind,cards = None):
     new_kind = kind.copy()

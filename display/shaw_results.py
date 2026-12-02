@@ -17,3 +17,6 @@ def shaw_result(name,points = None):
             =====Game over=====
             {name} 
               ''')
+        
+def shaw_cards_replaced(replaced_player,replaced_computer):
+    print(f"Cards replaced: you {replaced_player}, computer {replaced_computer}.")
