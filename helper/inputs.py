@@ -5,6 +5,8 @@ def get_nums_to_change(msg):
         try:
             nums = input(f"{msg}: ").strip().split()
             int_nums = [int(num) for num in nums]
+            if len(int_nums) >3:
+                raise ValueError
             if not val_not_double(int_nums):
                 raise ValueError
             if not val_range(int_nums):

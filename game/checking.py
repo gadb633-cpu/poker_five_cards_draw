@@ -34,10 +34,10 @@ def check_per(nums_deck_computer,nums_per):
         if counter == nums_per:
             nums.append(num)
     if nums != []:
-        return nums     
+        return list(set(nums))
     return False
 
-def check_winner(deck_player,deck_computer):
+def check_winner(deck_player,deck_computer,player_points,computer_points):
     player_kind = [card[1] for card in deck_player]
     computer_kind = [card[1] for card in deck_computer]
     player_nums = [card[0] for card in deck_player]
@@ -45,17 +45,24 @@ def check_winner(deck_player,deck_computer):
     player = check_level(player_nums,player_kind,deck_player)
     computer = check_level(computer_nums,computer_kind,deck_computer)
     if player["level"] > computer["level"]:
+        add_points(player_points)
         return "player win!!"
     elif computer["level"] > player["level"]:
+        add_points(computer_points)
         return "computer win !!"
     else:
         if player["value"] > computer["value"]:
+            add_points(player_points)
             return "player win!!"
         elif computer["value"] > player["value"]:
+            add_points(computer_points)
             return "computer win !!"
         else:
             return "its draw"
-    
+        
+def add_points(points):
+    points[0] +=1
+            
 def check_level(nums,kind,deck):
     quads = check_quads(nums)
     if  not quads:
