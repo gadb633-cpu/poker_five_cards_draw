@@ -1,5 +1,21 @@
 from cards.create_cards import change_cards
+from display.shaw_results import shaw_result
 
+def checking_possible_win(counter,player_points,computer_points):
+    if (10 - counter) < (player_points-computer_points):
+        return True
+    elif (10 - counter) < (computer_points-player_points):
+        return True
+    return False
+
+def check_final_winner(player_points,computer_points):
+    if player_points > computer_points:
+        shaw_result("player",player_points)
+    elif player_points < computer_points:
+        shaw_result("computer",computer_points)
+    else:
+        shaw_result("its draw")
+        
 def remove_indexes_computer(deck,deck_computer):
     kind = []
     nums = []

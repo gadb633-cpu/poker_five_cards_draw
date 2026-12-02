@@ -4,3 +4,16 @@ def shaw_cards(name,cards,list_cards):
     
 def shaw_opening_message(rounds,player_points,computer_points):
     print(f"Hand {rounds} of 10 | Score: You {player_points} - Computer {computer_points}")
+
+def shaw_result(name,points = None): 
+    if points != None:
+        print(f'''
+            =====Game over=====
+            the winner: {name} | Score: {points}
+            Congratulations !!!
+            ''')
+    else:
+        print(f'''
+            =====Game over=====
+            {name} 
+              ''')
