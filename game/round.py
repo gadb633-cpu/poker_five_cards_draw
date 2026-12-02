@@ -10,6 +10,8 @@ def play_round(deck,cards,deck_player,deck_computer,player_points,computer_point
     list_indexes_to_change = get_nums_to_change("Replace up to 3 cards (Enter to keep all) >")
     change_cards(deck,list_indexes_to_change,deck_player)
     shaw_cards("your final",deck_player,cards)
+    shaw_cards("computer",deck_computer,cards)
+    deck_computer = sorted(deck_computer)
     indexes_computer = remove_indexes_computer(deck,deck_computer)
     shaw_cards("computer",deck_computer,cards)
     if  not indexes_computer:

@@ -27,8 +27,8 @@ def change_cards(deck,indexes,hand):
     for i in range(len(indexes)):
         hand.append(get_cards(deck))
                 
-def remove_cards(indexes,cards):
+def remove_cards(indexes,hand):
     indexes = sorted(indexes,reverse=True)
     list_indexes = [i - 1 for i in indexes]
     for i in list_indexes:
-        cards.pop(i)
+        hand.pop(i)

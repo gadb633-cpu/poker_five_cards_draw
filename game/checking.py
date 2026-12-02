@@ -24,16 +24,15 @@ def remove_indexes_computer(deck,deck_computer):
         nums.append(card[0])
     if check_flush(kind):
        return False
-    num_double = check_per(nums,2)
+    num_double = check_per(nums,2,3,4)
     if not num_double:
-        nums = sorted(nums)
         change_cards(deck,[1,2,3],deck_computer)
         return [1,1,1]
     else:
         indexes = []
         for i in range(len(deck_computer)):
             if deck_computer[i][0] not in num_double:
-                indexes.append(i)
+                indexes.append(i+1)
         change_cards(deck,indexes,deck_computer)
         return indexes
             
@@ -44,12 +43,16 @@ def check_flush(kind,cards = None):
         return {"level":5,"value":cards}
     return False
 
-def check_per(nums_deck_computer,nums_per):
+def check_per(nums_deck_computer,nums_per,nums_trips=None,nums_quads = None):
     nums = []
     for num in nums_deck_computer:
-        counter = nums_deck_computer.count(num)    
-        if counter == nums_per:
-            nums.append(num)
+        counter = nums_deck_computer.count(num)
+        if nums_trips != None and nums_quads != None: 
+            if counter == nums_quads or counter == nums_trips or counter == nums_per:
+                nums.append(num)
+        else: 
+            if counter == nums_per:
+                nums.append(num)
     if nums != []:
         return list(set(nums))
     return False
